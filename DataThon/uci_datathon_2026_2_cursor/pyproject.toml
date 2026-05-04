@@ -1,0 +1,13 @@
+[project]
+name = "uci-datathon-2026-2-cursor"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "accelerate>=1.13.0",
+    "datasets>=4.8.4",
+    "scikit-learn>=1.8.0",
+    "torch>=2.11.0",
+    "transformers>=5.5.0",
+]
