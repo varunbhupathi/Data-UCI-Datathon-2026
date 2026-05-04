@@ -1,0 +1,124 @@
+Loading data …
+Split sizes — train: 180264, val: 22533, test: 22534
+Tokenizing …
+tokenizer_config.json: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████| 48.0/48.0 [00:00<00:00, 38.4kB/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+vocab.txt: 232kB [00:00, 6.97MB/s]
+tokenizer.json: 466kB [00:00, 3.48MB/s]
+Map: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████| 180264/180264 [00:02<00:00, 65955.95 examples/s]
+Map: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 22533/22533 [00:00<00:00, 60900.96 examples/s]
+Map: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 22534/22534 [00:00<00:00, 68624.29 examples/s]
+Loading model …
+config.json: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 483/483 [00:00<00:00, 992kB/s]
+model.safetensors: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 268M/268M [00:24<00:00, 11.0MB/s]
+Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:00<00:00, 16302.49it/s]
+DistilBertForSequenceClassification LOAD REPORT from: distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+classifier.bias         | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:      those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+Training …
+  0%|                                                                                                                                       | 0/16902 [00:00<?, ?it/s]/Users/varunbhupathi/Downloads/DataThon/uci_datathon_2026_2_cursor/.venv/lib/python3.14/site-packages/torch/utils/data/dataloader.py:775: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+  super().__init__(loader)
+{'loss': '2.304', 'grad_norm': '1.405', 'learning_rate': '1.171e-06', 'epoch': '0.01775'}                                                                             
+{'loss': '2.301', 'grad_norm': '1.204', 'learning_rate': '2.354e-06', 'epoch': '0.0355'}                                                                              
+{'loss': '2.285', 'grad_norm': '2.09', 'learning_rate': '3.536e-06', 'epoch': '0.05325'}                                                                              
+{'loss': '2.246', 'grad_norm': '2.419', 'learning_rate': '4.719e-06', 'epoch': '0.071'}                                                                               
+{'loss': '2.168', 'grad_norm': '3.477', 'learning_rate': '5.902e-06', 'epoch': '0.08875'}                                                                             
+{'eval_loss': '2.114', 'eval_accuracy': '0.2744', 'eval_macro_f1': '0.2633', 'eval_runtime': '86', 'eval_samples_per_second': '262', 'eval_steps_per_second': '4.104', 'epoch': '0.08875'}                                                                                                                                                  
+Writing model shards: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 10.60it/s]
+{'loss': '2.099', 'grad_norm': '3.567', 'learning_rate': '7.085e-06', 'epoch': '0.1065'}                                                                              
+{'loss': '2.035', 'grad_norm': '3.865', 'learning_rate': '8.267e-06', 'epoch': '0.1242'}                                                                              
+{'loss': '1.984', 'grad_norm': '4.248', 'learning_rate': '9.45e-06', 'epoch': '0.142'}                                                                                
+{'loss': '1.93', 'grad_norm': '5.381', 'learning_rate': '1.063e-05', 'epoch': '0.1597'}                                                                               
+{'loss': '1.876', 'grad_norm': '5.662', 'learning_rate': '1.182e-05', 'epoch': '0.1775'}                                                                              
+  6%|███████▏                                                                                                                  | 1000/16902 [08:34<1:48:55,  2.43it/s]/Users/varunbhupathi/Downloads/DataThon/uci_datathon_2026_2_cursor/.venv/lib/python3.14/site-packages/torch/utils/data/dataloader.py:775: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+  super().__init__(loader)
+{'eval_loss': '1.827', 'eval_accuracy': '0.337', 'eval_macro_f1': '0.3232', 'eval_runtime': '84.66', 'eval_samples_per_second': '266.2', 'eval_steps_per_second': '4.17', 'epoch': '0.1775'}                                                                                                                                                
+Writing model shards: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  7.59it/s]
+{'loss': '1.816', 'grad_norm': '5.386', 'learning_rate': '1.3e-05', 'epoch': '0.1952'}                                                                                
+{'loss': '1.798', 'grad_norm': '4.398', 'learning_rate': '1.418e-05', 'epoch': '0.213'}                                                                               
+{'loss': '1.821', 'grad_norm': '5.855', 'learning_rate': '1.536e-05', 'epoch': '0.2307'}                                                                              
+{'loss': '1.756', 'grad_norm': '5.356', 'learning_rate': '1.655e-05', 'epoch': '0.2485'}                                                                              
+{'loss': '1.76', 'grad_norm': '5.729', 'learning_rate': '1.773e-05', 'epoch': '0.2662'}                                                                               
+  9%|██████████▊                                                                                                               | 1500/16902 [13:27<1:46:09,  2.42it/s]/Users/varunbhupathi/Downloads/DataThon/uci_datathon_2026_2_cursor/.venv/lib/python3.14/site-packages/torch/utils/data/dataloader.py:775: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+  super().__init__(loader)
+{'eval_loss': '1.726', 'eval_accuracy': '0.4122', 'eval_macro_f1': '0.3907', 'eval_runtime': '84.65', 'eval_samples_per_second': '266.2', 'eval_steps_per_second': '4.17', 'epoch': '0.2662'}                                                                                                                                               
+Writing model shards: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  7.73it/s]
+{'loss': '1.736', 'grad_norm': '4.066', 'learning_rate': '1.891e-05', 'epoch': '0.284'}                                                                               
+{'loss': '1.776', 'grad_norm': '5.593', 'learning_rate': '1.999e-05', 'epoch': '0.3017'}                                                                              
+{'loss': '1.721', 'grad_norm': '5.855', 'learning_rate': '1.986e-05', 'epoch': '0.3195'}                                                                              
+{'loss': '1.705', 'grad_norm': '6.451', 'learning_rate': '1.973e-05', 'epoch': '0.3372'}                                                                              
+{'loss': '1.705', 'grad_norm': '5.8', 'learning_rate': '1.96e-05', 'epoch': '0.355'}                                                                                  
+ 12%|██████████████▍                                                                                                           | 2000/16902 [18:25<1:43:48,  2.39it/s]/Users/varunbhupathi/Downloads/DataThon/uci_datathon_2026_2_cursor/.venv/lib/python3.14/site-packages/torch/utils/data/dataloader.py:775: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+  super().__init__(loader)
+{'eval_loss': '1.671', 'eval_accuracy': '0.4065', 'eval_macro_f1': '0.3885', 'eval_runtime': '84.05', 'eval_samples_per_second': '268.1', 'eval_steps_per_second': '4.2', 'epoch': '0.355'}                                                                                                                                                 
+Writing model shards: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 11.68it/s]
+{'loss': '1.688', 'grad_norm': '6.694', 'learning_rate': '1.946e-05', 'epoch': '0.3727'}                                                                              
+{'loss': '1.655', 'grad_norm': '5.719', 'learning_rate': '1.933e-05', 'epoch': '0.3905'}                                                                              
+{'loss': '1.655', 'grad_norm': '5.916', 'learning_rate': '1.92e-05', 'epoch': '0.4082'}                                                                               
+{'loss': '1.632', 'grad_norm': '6.075', 'learning_rate': '1.907e-05', 'epoch': '0.426'}                                                                               
+{'loss': '1.65', 'grad_norm': '5.919', 'learning_rate': '1.894e-05', 'epoch': '0.4437'}                                                                               
+ 15%|██████████████████                                                                                                        | 2500/16902 [23:17<1:38:55,  2.43it/s]/Users/varunbhupathi/Downloads/DataThon/uci_datathon_2026_2_cursor/.venv/lib/python3.14/site-packages/torch/utils/data/dataloader.py:775: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+  super().__init__(loader)
+{'eval_loss': '1.624', 'eval_accuracy': '0.401', 'eval_macro_f1': '0.3844', 'eval_runtime': '84.24', 'eval_samples_per_second': '267.5', 'eval_steps_per_second': '4.19', 'epoch': '0.4437'}                                                                                                                                                
+Writing model shards: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 10.70it/s]
+{'train_runtime': '1482', 'train_samples_per_second': '364.8', 'train_steps_per_second': '11.4', 'train_loss': '1.884', 'epoch': '0.4437'}                            
+ 15%|██████████████████                                                                                                        | 2500/16902 [24:42<1:38:55,  2.43it/s]There were missing keys in the checkpoint model loaded: ['distilbert.embeddings.LayerNorm.weight', 'distilbert.embeddings.LayerNorm.bias'].
+There were unexpected keys in the checkpoint model loaded: ['distilbert.embeddings.LayerNorm.beta', 'distilbert.embeddings.LayerNorm.gamma'].
+ 15%|██████████████████                                                                                                        | 2500/16902 [24:42<2:22:20,  1.69it/s]
+
+=== Test Set Evaluation ===
+/Users/varunbhupathi/Downloads/DataThon/uci_datathon_2026_2_cursor/.venv/lib/python3.14/site-packages/torch/utils/data/dataloader.py:775: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+  super().__init__(loader)
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 353/353 [01:24<00:00,  4.17it/s]
+
+Accuracy:  0.4177
+Macro F1:  0.3945
+
+              precision    recall  f1-score   support
+
+       blush     0.2936    0.3364    0.3135      2289
+     flushed     0.4289    0.5350    0.4761      1015
+        grin     0.5899    0.2622    0.3631      1514
+  heart_eyes     0.5081    0.5286    0.5181      3920
+     relaxed     0.3104    0.2713    0.2895      1047
+       smirk     0.2913    0.3276    0.3084      1523
+         sob     0.5572    0.4292    0.4849      5053
+       weary     0.3580    0.4147    0.3843      2686
+        wink     0.3476    0.3988    0.3715      1808
+         yum     0.3855    0.5021    0.4361      1679
+
+    accuracy                         0.4177     22534
+   macro avg     0.4070    0.4006    0.3945     22534
+weighted avg     0.4355    0.4177    0.4190     22534
+
+Confusion matrix (rows=true, cols=predicted):
+               blush    flushed       grin heart_eyes    relaxed      smirk        sob      weary       wink        yum
+     blush        770         58         53        341        148        180        207        125        277        130
+   flushed         40        543         15         57         18         41        133         87         48         33
+      grin        219         68        397        220         46         95        124         99        178         68
+heart_eyes        274         72         33       2072        142        103        256        307        140        521
+   relaxed        215         17         17        185        284         50         93         49         85         52
+     smirk        203         50         36        156         25        499        148         47        312         47
+       sob        300        236         51        402        134        320       2169       1057        165        219
+     weary        147        126         24        209         46        108        596       1114         88        228
+      wink        311         84         37        179         30        246        110         44        721         46
+       yum        144         12         10        257         42         71         57        183         60        843
+Writing model shards: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 11.53it/s]
+
+Model saved to output/model
+Tokenizer saved to output/tokenizer
+Label map saved to output/label_map.json
